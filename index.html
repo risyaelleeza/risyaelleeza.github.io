@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nur Risya Elleeza | Mobile & Full-Stack Software Engineer</title>
+  <meta name="description" content="Software engineering portfolio of Nur Risya Elleeza binti Mohd Zaidi (B.Sc. Netcentric Computing, UiTM): Flutter mobile apps, Laravel systems, PWAs, and containerized full-stack development." />
+  <meta name="theme-color" content="#a855f7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #08090e;
+      --bg-panel: #10131c;
+      --bg-card: #141824;
+      --violet: #a855f7;
+      --violet-deep: #6b21a8;
+      --magenta: #ec4899;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(168, 85, 247, 0.42);
+      --grad-signature: linear-gradient(125deg, #581c87 0%, #9333ea 48%, #db2777 100%);
+      --grad-accent: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--bg-void);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ================= TIER 1: TOP SYSTEM UTILITY BAR ================= */
+    .utility-bar {
+      background: #05060a;
+      height: 38px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+      z-index: 100;
+    }
+
+    .system-tag {
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .utility-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .utility-links a {
+      color: #cbd5e1;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .utility-links a:hover {
+      color: var(--cyan);
+    }
+
+    .utility-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dev-badge-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: var(--magenta);
+      letter-spacing: 1px;
+      padding-right: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+    }
+
+    .dev-badge-tag span {
+      color: #fff;
+      margin-left: 4px;
+    }
+
+    .btn-cta-pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--grad-accent);
+      color: #fff;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-cta-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(236, 72, 153, 0.45);
+    }
+
+    /* ================= TIER 2: MAIN CARBON-MESH NAVIGATION ================= */
+    .main-nav {
+      background-color: rgba(16, 19, 28, 0.92);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+      height: 64px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      background: var(--grad-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      font-size: 14.5px;
+      font-weight: 600;
+      position: relative;
+      padding: 20px 0;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--grad-accent);
+      transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .campus-badge {
+      border: 1.5px solid rgba(168, 85, 247, 0.6);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.1);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .campus-badge:hover {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+    }
+
+    /* ================= TIER 3: TELEMETRY & LIVE CLOCK BAR ================= */
+    .telemetry-bar {
+      background: #0b0d15;
+      height: 58px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .status-location {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .status-dates {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+    }
+
+    .status-city {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .clock-widget {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .node-chip {
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--grad-accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+      color: #fff;
+    }
+
+    .time-readouts {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .time-row .dot {
+      color: var(--magenta);
+    }
+
+    /* ================= TIER 4: QUICK SUB-NAVIGATION ================= */
+    .sub-nav {
+      background: #0e111a;
+      height: 38px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .back-link {
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--cyan);
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 24px;
+    }
+
+    .sub-tabs a {
+      color: #cbd5e1;
+      transition: color 0.2s;
+    }
+
+    .sub-tabs a:hover {
+      color: var(--violet);
+    }
+
+    /* ================= HERO BANNER (VIOLET-MAGENTA NETWORK DECK) ================= */
+    .hero-banner {
+      position: relative;
+      min-height: 520px;
+      background: var(--grad-signature);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 48px 8%;
+      user-select: none;
+    }
+
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(to right, rgba(0,0,0,0.2), rgba(0,0,0,0.85));
+      -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.2), rgba(0,0,0,0.85));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(168, 85, 247, 0.2) 0%, rgba(8, 9, 14, 0.78) 95%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #network-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .accent-slash-top {
+      position: absolute;
+      top: 0;
+      left: 10%;
+      width: 32px;
+      height: 120px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 3;
+      transition: transform 0.15s ease-out;
+    }
+
+    .accent-slash-top::before,
+    .accent-slash-top::after {
+      content: '';
+      width: 11px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+    }
+
+    .hero-identity {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      width: 54%;
+      transition: transform 0.12s ease-out;
+    }
+
+    .script-greeting {
+      font-family: 'Caveat', cursive;
+      font-size: 54px;
+      font-weight: 700;
+      color: #fdf4ff;
+      line-height: 0.85;
+      transform: rotate(-3deg);
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      margin-bottom: 8px;
+    }
+
+    .hero-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(34px, 4.5vw, 58px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.04;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .hero-meta .divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .hero-summary {
+      margin-top: 16px;
+      max-width: 560px;
+      font-size: 15px;
+      color: rgba(248, 250, 252, 0.9);
+      line-height: 1.6;
+    }
+
+    .hero-cta-group {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid #ffffff;
+      background: rgba(15, 10, 30, 0.42);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .hero-pill-btn.solid {
+      background: #ffffff;
+      color: #3b0764;
+    }
+
+    .hero-pill-btn:hover {
+      background: #ffffff;
+      color: #3b0764;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Right Hero Visual: Giant Year Watermark + Interactive System HUD Card */
+    .hero-visual {
+      position: relative;
+      width: 44%;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .year-outline {
+      position: absolute;
+      right: -10px;
+      bottom: -36px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(220px, 26vw, 350px);
+      font-weight: 700;
+      line-height: 0.82;
+      color: transparent;
+      -webkit-text-stroke: 10px rgba(255, 255, 255, 0.14);
+      letter-spacing: -12px;
+      z-index: 2;
+      pointer-events: none;
+      transition: transform 0.12s ease-out;
+    }
+
+    .hud-emblem-card {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 370px;
+      background: rgba(11, 13, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+      padding: 26px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease-out;
+    }
+
+    .hud-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hud-spec {
+      margin-bottom: 14px;
+    }
+
+    .hud-spec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+    }
+
+    .hud-spec-val {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .hud-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .hud-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      color: #f3e8ff;
+    }
+
+    /* ================= TELEMETRY METRICS STRIP ================= */
+    .telemetry-strip {
+      background: #0d1018;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 28px 8%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 24px;
+    }
+
+    .stat-card {
+      border-left: 3px solid var(--violet);
+      padding-left: 16px;
+    }
+
+    .stat-card .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .stat-card .value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    .stat-card .sub {
+      font-size: 12px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* ================= MAIN CONTENT SECTIONS ================= */
+    .section-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 68px 36px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 38px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 18px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--magenta);
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      background: #141824;
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--grad-accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Project Cards */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+      gap: 26px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--violet);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .project-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--magenta);
+      box-shadow: 0 18px 40px rgba(168, 85, 247, 0.16);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .sector-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.16);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .metric-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .project-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.25;
+      color: #fff;
+    }
+
+    .project-desc {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.62;
+      margin-bottom: 18px;
+    }
+
+    .project-desc ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .tech-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .project-link {
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= SKILLS, EXPERIENCE, EDUCATION & ATHLETICS ================= */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+    }
+
+    .bio-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .panel-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #fff;
+    }
+
+    .skill-row {
+      margin-bottom: 18px;
+    }
+
+    .skill-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .skill-row .tech-stack {
+      margin-bottom: 0;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      border-left: 2px solid var(--violet);
+      padding-left: 14px;
+    }
+
+    .timeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--magenta);
+      white-space: nowrap;
+    }
+
+    .timeline-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.55;
+    }
+
+    .timeline-sub ul {
+      padding-left: 16px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .trophy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .trophy-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .trophy-item span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+
+    footer {
+      background: #05060a;
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--cyan);
+      margin: 0 8px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .utility-links,
+      .nav-links {
+        display: none;
+      }
+      .hero-banner {
+        flex-direction: column;
+        padding: 48px 24px;
+      }
+      .hero-identity,
+      .hero-visual {
+        width: 100%;
+      }
+      .hero-visual {
+        margin-top: 32px;
+        min-height: auto;
+      }
+      .bio-grid {
+        grid-template-columns: 1fr;
+      }
+      .trophy-grid {
+        grid-template-columns: 1fr;
+      }
+      .utility-bar,
+      .main-nav,
+      .telemetry-bar,
+      .sub-nav {
+        padding: 0 18px;
+      }
+      .sub-nav .back-link {
+        display: none;
+      }
+      .sub-tabs {
+        width: 100%;
+        justify-content: space-between;
+        gap: 14px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .system-tag,
+      .clock-widget,
+      .accent-slash-top {
+        display: none;
+      }
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-container {
+        padding: 48px 18px;
+      }
+      .section-title {
+        font-size: 23px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      #network-canvas {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TIER 1: SYSTEM UTILITY BAR -->
+  <div class="utility-bar">
+    <div class="system-tag">
+      <span class="pulse-dot"></span>
+      NETCENTRIC &amp; FULL-STACK PORTFOLIO
+    </div>
+    <div class="utility-links">
+      <a href="https://github.com/risyaelleeza" target="_blank" rel="noopener">GitHub (risyaelleeza)</a>
+      <a href="https://linkedin.com/in/risyaelleeza" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/risyaelleeza/LeapLeaf" target="_blank" rel="noopener">LeapLeaf FYP</a>
+      <a href="https://github.com/risyaelleeza/campus-carpool-app" target="_blank" rel="noopener">Campus Carpool</a>
+    </div>
+    <div class="utility-actions">
+      <div class="dev-badge-tag">RE<span>DEV</span></div>
+      <a href="mailto:risyaelleeza@gmail.com" class="btn-cta-pill">Email Me</a>
+    </div>
+  </div>
+
+  <!-- TIER 2: MAIN NAVIGATION BAR -->
+  <nav class="main-nav">
+    <a href="#" class="brand-logo">
+      <span class="logo-mark">RE//27</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#projects" class="active">Projects (6)</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Tech Stack</a></li>
+      <li><a href="#athletics">Athletics</a></li>
+      <li><a href="https://github.com/risyaelleeza" target="_blank" rel="noopener">GitHub Repos</a></li>
+    </ul>
+    <a href="#experience" class="campus-badge" title="B.Sc. (Hons.) Netcentric Computing, UiTM Shah Alam">UiTM // CS</a>
+  </nav>
+
+  <!-- TIER 3: LOCATION & REAL-TIME CLOCK TELEMETRY BAR -->
+  <div class="telemetry-bar">
+    <div class="status-location">
+      <div class="status-dates">B.SC. (HONS.) NETCENTRIC COMPUTING | GRADUATING FEB 2027</div>
+      <div class="status-city">
+        <span>🇲🇾</span> Selangor &amp; Kuala Lumpur, Malaysia <span>›</span>
+      </div>
+    </div>
+
+    <div class="clock-widget">
+      <div class="node-chip">NODE<br>MYT</div>
+      <div class="time-readouts">
+        <div class="time-row">
+          <span><span class="dot">●</span> MY TIME</span>
+          <strong id="my-time">01:39:00</strong>
+        </div>
+        <div class="time-row" style="color: #94a3b8;">
+          <span>UTC SYNC</span>
+          <span id="utc-time">17:39:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIER 4: QUICK SUB-NAVIGATION -->
+  <div class="sub-nav">
+    <a href="https://github.com/risyaelleeza" target="_blank" rel="noopener" class="back-link">← github.com/risyaelleeza</a>
+    <div class="sub-tabs">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience &amp; Education</a>
+      <a href="#skills">Stack</a>
+      <a href="#athletics">Varsity Honours</a>
+      <a href="mailto:risyaelleeza@gmail.com">Contact</a>
+    </div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <header class="hero-banner" id="hero">
+    <div class="hero-vignette"></div>
+    <div class="hero-grid-overlay"></div>
+    <canvas id="network-canvas"></canvas>
+
+    <div class="accent-slash-top" id="parallax-slash"></div>
+
+    <div class="hero-identity" id="parallax-text">
+      <div class="script-greeting">Nur Risya</div>
+      <h1 class="hero-name">RISYA ELLEEZA</h1>
+
+      <div class="hero-meta">
+        <span>🇲🇾 Selangor, Malaysia</span>
+        <span class="divider"></span>
+        <span>Mobile &amp; Full-Stack Developer</span>
+        <span class="divider"></span>
+        <span>UiTM Shah Alam</span>
+      </div>
+
+      <p class="hero-summary">
+        Developing end-to-end mobile apps, Laravel enterprise workflows, and Progressive Web Apps with a focus on user-centric design, API integration, and containerized deployment—while competing as a multi-champion UiTM varsity futsal athlete.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#projects" class="hero-pill-btn solid">
+          ⚡ Explore 6 GitHub Projects
+        </a>
+        <a href="https://github.com/risyaelleeza" target="_blank" rel="noopener" class="hero-pill-btn">
+          GitHub @risyaelleeza
+        </a>
+        <a href="https://linkedin.com/in/risyaelleeza" target="_blank" rel="noopener" class="hero-pill-btn">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="year-outline" id="parallax-year">27</div>
+      <div class="hud-emblem-card" id="parallax-card">
+        <div class="hud-top-row">
+          <span>SYSTEM PROFILE // 2026</span>
+          <span style="color: #34d399;">● READY</span>
+        </div>
+
+        <div class="hud-spec">
+          <div class="hud-spec-label">Industry Placement</div>
+          <div class="hud-spec-val">System Developer Intern · TNB Research</div>
+        </div>
+
+        <div class="hud-spec">
+          <div class="hud-spec-label">Degree Programme</div>
+          <div class="hud-spec-val">B.Sc. (Hons.) Netcentric Computing</div>
+        </div>
+
+        <div class="hud-spec">
+          <div class="hud-spec-label">Core Focus</div>
+          <div class="hud-spec-val">Flutter · Laravel · PWA · Docker · REST APIs</div>
+        </div>
+
+        <div class="hud-chips">
+          <span class="hud-chip">Dart / Flutter</span>
+          <span class="hud-chip">PHP / Laravel</span>
+          <span class="hud-chip">Firebase</span>
+          <span class="hud-chip">MySQL</span>
+          <span class="hud-chip">Docker</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CAREER TELEMETRY STRIP -->
+  <section class="telemetry-strip">
+    <div class="stat-card">
+      <div class="label">Industry Internship</div>
+      <div class="value">TNBR</div>
+      <div class="sub">Laravel MoveHub • PWA • Docker • UAT</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Pinned Repositories</div>
+      <div class="value">6 APPS</div>
+      <div class="sub">Flutter • Firebase • PHP/MySQL • Web</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">LeapLeaf FYP Library</div>
+      <div class="value">40 PLANTS</div>
+      <div class="sub">Gamified Quizzes • XP Badges • Virtual Garden</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Varsity Futsal Honours</div>
+      <div class="value">4X CHAMP</div>
+      <div class="sub">Liga IPT (24, 26) • SUKIPT • Piala IPT</div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS SECTION -->
+  <section class="section-container" id="projects">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="section-eyebrow">Verified GitHub &amp; CV Repositories</span>
+        <h2 class="section-title">Projects &amp; Applications</h2>
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All 6 Projects</button>
+        <button class="filter-btn" data-filter="mobile">Flutter &amp; Mobile</button>
+        <button class="filter-btn" data-filter="web">Full-Stack &amp; Web</button>
+        <button class="filter-btn" data-filter="api">Maps &amp; Live APIs</button>
+      </div>
+    </div>
+
+    <div class="project-grid">
+      <!-- 1. LeapLeaf -->
+      <article class="project-card" data-category="mobile">
+        <div>
+          <div class="project-top">
+            <span class="sector-tag">FYP // GAMIFIED MOBILE LEARNING</span>
+            <span class="metric-pill">40 PLANTS • XP &amp; BADGES</span>
+          </div>
+          <h3 class="project-title">LeapLeaf: Interactive Plant Care</h3>
+          <div class="project-desc">
+            <ul>
+              <li>Architected a gamified mobile learning app for beginners covering care routines for 40 plants through interactive simulations.</li>
+              <li>Engineered a virtual garden simulation paired with milestone quizzes, XP/badges, and competitive leaderboards.</li>
+              <li>Implemented real-time Firebase synchronization to track user habits, milestones, and challenge progress.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="tech-stack">
+            <span class="tech-pill">Flutter</span>
+            <span class="tech-pill">Dart</span>
+            <span class="tech-pill">Firebase Firestore</span>
+            <span class="tech-pill">Gamification</span>
+          </div>
+          <div class="project-footer">
+            <span>Final Year Project</span>
+            <a href="https://github.com/risyaelleeza/LeapLeaf" target="_blank" rel="noopener" class="project-link">GitHub Repo →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Campus Carpool App -->
+      <article class="project-card" data-category="mobile api">
+        <div>
+          <div class="project-top">
+            <span class="sector-tag">MOBILE // PEER-TO-PEER TRANSIT</span>
+            <span class="metric-pill">LIVE SEAT BOOKING</span>
+          </div>
+          <h3 class="project-title">UiTM Campus Carpool App</h3>
+          <div class="project-desc">
+            <ul>
+              <li>Built a student ride-sharing platform connecting UiTM drivers and campus commuters for daily trips.</li>
+              <li>Implemented destination search, seat booking, route selection, driver ratings, and real-time driver-passenger chat.</li>
+              <li>Designed an intuitive scheduling flow to simplify daily campus commutes and reduce parking congestion.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="tech-stack">
+            <span class="tech-pill">Flutter</span>
+            <span class="tech-pill">Firebase</span>
+            <span class="tech-pill">Google Maps</span>
+            <span class="tech-pill">Real-Time Chat</span>
+          </div>
+          <div class="project-footer">
+            <span>Campus Mobility</span>
+            <a href="https://github.com/risyaelleeza/campus-carpool-app" target="_blank" rel="noopener" class="project-link">GitHub Repo →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Discover Perlis -->
+      <article class="project-card" data-category="mobile api">
+        <div>
+          <div class="project-top">
+            <span class="sector-tag">TOURISM // LOCATION &amp; ALERTS</span>
+            <span class="metric-pill">MAPS &amp; FULL CRUD</span>
+          </div>
+          <h3 class="project-title">Discover Perlis Tourist App</h3>
+          <div class="project-desc">
+            <ul>
+              <li>Developed a regional tourism guide helping travelers explore hotspots across Perlis, Malaysia with saved places and destination search.</li>
+              <li>Integrated Google Maps routing alongside live weather updates and safety alert notifications.</li>
+              <li>Built full CRUD data workflows to manage attraction descriptions, ratings, and operating hours.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="tech-stack">
+            <span class="tech-pill">Flutter / Android</span>
+            <span class="tech-pill">Firebase</span>
+            <span class="tech-pill">Google Maps API</span>
+            <span class="tech-pill">Weather Alerts</span>
+          </div>
+          <div class="project-footer">
+            <span>Location Services</span>
+            <a href="https://github.com/risyaelleeza/perlis-tourist-app" target="_blank" rel="noopener" class="project-link">GitHub Repo →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. News App -->
+      <article class="project-card" data-category="mobile api">
+        <div>
+          <div class="project-top">
+            <span class="sector-tag">MOBILE // ASYNC REST &amp; CACHING</span>
+            <span class="metric-pill">DARK MODE • CACHED</span>
+          </div>
+          <h3 class="project-title">Malaysian News App</h3>
+          <div class="project-desc">
+            <ul>
+              <li>Built a Flutter news reader delivering Malaysian headlines and global category feeds from NewsAPI.</li>
+              <li>Implemented asynchronous JSON fetching, keyword search, infinite scroll, and local caching for offline resilience.</li>
+              <li>Designed a clean dark-mode reading layout focused on fast navigation and article readability.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="tech-stack">
+            <span class="tech-pill">Flutter</span>
+            <span class="tech-pill">NewsAPI</span>
+            <span class="tech-pill">Async JSON</span>
+            <span class="tech-pill">Local Caching</span>
+          </div>
+          <div class="project-footer">
+            <span>API Integration</span>
+            <a href="https://github.com/risyaelleeza/news-app" target="_blank" rel="noopener" class="project-link">GitHub Repo →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Buddy App -->
+      <article class="project-card" data-category="web">
+        <div>
+          <div class="project-top">
+            <span class="sector-tag">FULL-STACK // PHP &amp; MYSQL</span>
+            <span class="metric-pill">CHART.JS ANALYTICS</span>
+          </div>
+          <h3 class="project-title">Buddy App: Birthday &amp; Dashboard Tracker</h3>
+          <div class="project-desc">
+            <ul>
+              <li>Engineered a relational PHP and MySQL application for storing, searching, and tracking friends' birthday records by month.</li>
+              <li>Built an administrative dashboard visualizing monthly celebration distributions with interactive Chart.js reports.</li>
+              <li>Structured clean CRUD database operations for fast record lookup and monthly filtering.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="tech-stack">
+            <span class="tech-pill">PHP</span>
+            <span class="tech-pill">MySQL</span>
+            <span class="tech-pill">Chart.js</span>
+            <span class="tech-pill">CRUD</span>
+          </div>
+          <div class="project-footer">
+            <span>Relational Web App</span>
+            <a href="https://github.com/risyaelleeza/buddy-app" target="_blank" rel="noopener" class="project-link">GitHub Repo →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. LearnLogix -->
+      <article class="project-card" data-category="web">
+        <div>
+          <div class="project-top">
+            <span class="sector-tag">FRONTEND // RESPONSIVE UI</span>
+            <span class="metric-pill">INSTANT FILTERING</span>
+          </div>
+          <h3 class="project-title">LearnLogix Course Portal</h3>
+          <div class="project-desc">
+            <ul>
+              <li>Built a responsive course registration front-end prototype using HTML5, CSS3, JavaScript, and Bootstrap 5.</li>
+              <li>Implemented real-time keyword search and difficulty level filtering that dynamically update the course catalog.</li>
+              <li>Designed course detail modals/views and sign-up/login screens with client-side password validation.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="tech-stack">
+            <span class="tech-pill">HTML5 / CSS3</span>
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">Bootstrap 5</span>
+            <span class="tech-pill">UI Prototyping</span>
+          </div>
+          <div class="project-footer">
+            <span>Frontend Engineering</span>
+            <a href="https://github.com/risyaelleeza/LearnLogix" target="_blank" rel="noopener" class="project-link">GitHub Repo →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE, EDUCATION, STACK & ATHLETICS -->
+  <section class="section-container" id="experience">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="section-eyebrow">Engineering &amp; Background</span>
+        <h2 class="section-title">Experience, Stack &amp; Varsity Honours</h2>
+      </div>
+    </div>
+
+    <div class="bio-grid">
+      <!-- Left Column: Industry Experience & Education -->
+      <div class="bio-panel">
+        <h3 class="panel-heading">Working Experience</h3>
+        <div class="timeline-list" style="margin-bottom: 30px;">
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <span>System Developer Intern — TNB Research Sdn. Bhd.</span>
+              <span class="timeline-date">SEP 2026 – DEC 2026</span>
+            </div>
+            <div class="timeline-sub">
+              <ul>
+                <li>Engineered and consolidated web workflows in <strong>Laravel</strong> (MoveHub, replacement driver features, and fleet/logsheet modules) with automated Artisan reminder schedulers.</li>
+                <li>Modernized interfaces using modular <strong>Tabler UI</strong> components and Blade templates for responsive cross-device views.</li>
+                <li>Deployed <strong>PWA</strong> capabilities and integrated client-side PDF and QR code scanning (<code>jsqr</code>) for field operations.</li>
+                <li>Managed containerized Linux environments with <strong>Docker</strong> &amp; <strong>Docker Compose</strong> alongside <strong>MySQL</strong>, <strong>phpMyAdmin</strong>, <strong>PHPUnit</strong>, and <strong>Git</strong>.</li>
+                <li>Integrated object storage workflows (<strong>MinIO</strong> and <strong>RustFS</strong>), reviewed ERDs, and executed <strong>UAT</strong> scripts for the Project Management System (PMS).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <span>Sales Assistant — Ninso Global Sdn. Bhd.</span>
+              <span class="timeline-date">JUL 2023 – SEP 2023</span>
+            </div>
+            <div class="timeline-sub">
+              Delivered customer floor support, organized cross-department inventory replenishment, and coordinated daily store operations in a high-traffic retail environment.
+            </div>
+          </div>
+        </div>
+
+        <h3 class="panel-heading">Education</h3>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <span>B.Sc. (Hons.) Netcentric Computing — UiTM Shah Alam</span>
+              <span class="timeline-date">OCT 2023 – FEB 2027</span>
+            </div>
+            <div class="timeline-sub">
+              Faculty of Computer and Mathematical Sciences · CGPA: 3.14
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <span>Foundation in Engineering — UiTM Kampus Dengkil</span>
+              <span class="timeline-date">JUL 2022 – MAY 2023</span>
+            </div>
+            <div class="timeline-sub">
+              CGPA: 3.56 · Followed by Pure Science Stream at SM Sains Selangor (SPM: 6A 3B)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Tech Stack & Athletics -->
+      <div class="bio-panel" id="skills">
+        <h3 class="panel-heading">Technical Stack</h3>
+
+        <div class="skill-row">
+          <div class="skill-cat">Languages</div>
+          <div class="tech-stack">
+            <span class="tech-pill">Dart</span>
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">PHP</span>
+            <span class="tech-pill">Java</span>
+            <span class="tech-pill">C++</span>
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">SQL</span>
+            <span class="tech-pill">HTML5</span>
+            <span class="tech-pill">CSS3</span>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-cat">Frameworks &amp; Web</div>
+          <div class="tech-stack">
+            <span class="tech-pill">Flutter</span>
+            <span class="tech-pill">Laravel</span>
+            <span class="tech-pill">Progressive Web Apps (PWA)</span>
+            <span class="tech-pill">Bootstrap 5</span>
+            <span class="tech-pill">Tailwind CSS</span>
+            <span class="tech-pill">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-cat">Databases &amp; Object Storage</div>
+          <div class="tech-stack">
+            <span class="tech-pill">MySQL</span>
+            <span class="tech-pill">Firebase</span>
+            <span class="tech-pill">MinIO</span>
+            <span class="tech-pill">RustFS</span>
+            <span class="tech-pill">phpMyAdmin</span>
+            <span class="tech-pill">ERD Design</span>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-cat">DevOps, Testing &amp; Tools</div>
+          <div class="tech-stack">
+            <span class="tech-pill">Git</span>
+            <span class="tech-pill">Docker &amp; Compose</span>
+            <span class="tech-pill">Linux</span>
+            <span class="tech-pill">PHPUnit</span>
+            <span class="tech-pill">UAT Scripting</span>
+            <span class="tech-pill">ADB</span>
+            <span class="tech-pill">VS Code</span>
+          </div>
+        </div>
+
+        <h3 class="panel-heading" id="athletics" style="margin-top: 28px;">UiTM Varsity Student-Athlete</h3>
+        <div class="trophy-grid">
+          <div class="trophy-item">
+            <span>NATIONAL CHAMPION</span>
+            Liga Futsal IPT (1st Place — 2024, 2026)
+          </div>
+          <div class="trophy-item">
+            <span>NATIONAL CHAMPION</span>
+            Sukan IPT (2024) &amp; Piala Futsal IPT (2025)
+          </div>
+          <div class="trophy-item">
+            <span>PREMIER LEAGUE PODIUM</span>
+            Malaysia Premier Futsal League (MPFL 2025 — Bronze)
+          </div>
+          <div class="trophy-item">
+            <span>MULTI-SPORT HONOURS</span>
+            1st Place College Volleyball (2025) &amp; Faculty Badminton; Silat Bronze
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>NUR RISYA ELLEEZA BINTI MOHD ZAIDI • SELANGOR &amp; KUALA LUMPUR, MALAYSIA</div>
+    <div style="margin-top: 8px;">
+      <a href="mailto:risyaelleeza@gmail.com">risyaelleeza@gmail.com</a> |
+      <a href="https://linkedin.com/in/risyaelleeza" target="_blank" rel="noopener">linkedin.com/in/risyaelleeza</a> |
+      <a href="https://github.com/risyaelleeza" target="_blank" rel="noopener">github.com/risyaelleeza</a>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Live Malaysia (MYT) & UTC Telemetry Clock
+    function updateClocks() {
+      const now = new Date();
+      const myFmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kuala_Lumpur',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(now);
+
+      const utcFmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'UTC',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(now);
+
+      document.getElementById('my-time').textContent = myFmt;
+      document.getElementById('utc-time').textContent = utcFmt;
+    }
+    setInterval(updateClocks, 1000);
+    updateClocks();
+
+    // 2. Hero Mouse Parallax & Animated Network Node Canvas
+    const hero = document.getElementById('hero');
+    const pText = document.getElementById('parallax-text');
+    const pYear = document.getElementById('parallax-year');
+    const pCard = document.getElementById('parallax-card');
+    const pSlash = document.getElementById('parallax-slash');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reduceMotion) {
+      hero.addEventListener('mousemove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+        pText.style.transform = `translate3d(${nx * -14}px, ${ny * -8}px, 0)`;
+        pSlash.style.transform = `translate3d(${nx * -8}px, 0, 0)`;
+        pYear.style.transform = `translate3d(${nx * 26}px, ${ny * 12}px, 0)`;
+        pCard.style.transform = `translate3d(${nx * -18}px, ${ny * -10}px, 0)`;
+      });
+
+      hero.addEventListener('mouseleave', () => {
+        pText.style.transform = 'translate3d(0,0,0)';
+        pSlash.style.transform = 'translate3d(0,0,0)';
+        pYear.style.transform = 'translate3d(0,0,0)';
+        pCard.style.transform = 'translate3d(0,0,0)';
+      });
+    }
+
+    const canvas = document.getElementById('network-canvas');
+    const ctx = canvas.getContext('2d');
+    let nodes = [];
+
+    function resizeCanvas() {
+      canvas.width = hero.clientWidth;
+      canvas.height = hero.clientHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 28; i++) {
+      nodes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7,
+        r: Math.random() * 2 + 1.2
+      });
+    }
+
+    function animateNetwork() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+        if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - dist / 130) * 0.22})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateNetwork);
+    }
+    if (!reduceMotion) animateNetwork();
+
+    // 3. Scroll Reveal & Category Filter Buttons
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.project-card').forEach((el) => observer.observe(el));
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        cards.forEach((card) => {
+          const categories = card.dataset.category.split(' ');
+          const match = filter === 'all' || categories.includes(filter);
+          card.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
